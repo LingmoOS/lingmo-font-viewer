@@ -263,7 +263,7 @@ protected:
         m_header->setGeometry({0, 0, rect.width, kHeaderHeight});
         if (Lingmo::ui::Window* surface = window())
             surface->setBackgroundBlur(rect, Lingmo::ui::Theme::current().windowRadius);
-        m_owner.layoutContent({0, kHeaderHeight, rect.width, std::max(0.0, rect.height - kHeaderHeight)});
+        m_owner.layoutContent({0, 0, rect.width, rect.height});
     }
 
     void paint(Lingmo::ui::Painter& painter) override
@@ -271,10 +271,11 @@ protected:
         const Lingmo::ui::RectF rect = localRect();
         const Lingmo::ui::Theme& theme = Lingmo::ui::Theme::current();
         // macOS 27: flat light sidebar, near-white content plane, hairlines.
-        painter.fillRect({0, kHeaderHeight, rect.width, std::max(0.0, rect.height - kHeaderHeight)}, theme.background);
+        // Full-height so the translucent header overlays them, not a band.
+        painter.fillRect({0, 0, rect.width, rect.height}, theme.background);
         const double side = std::min(kSidebarWidth, rect.width);
-        painter.fillRect({0, kHeaderHeight, side, std::max(0.0, rect.height - kHeaderHeight)}, theme.secondBackground);
-        painter.fillRect({side, kHeaderHeight, 1, std::max(0.0, rect.height - kHeaderHeight)}, theme.text.withAlpha(0.08));
+        painter.fillRect({0, 0, side, rect.height}, theme.secondBackground);
+        painter.fillRect({side, 0, 1, rect.height}, theme.text.withAlpha(0.08));
     }
 
 private:
@@ -595,14 +596,16 @@ void FontWindow::showMenu()
 void FontWindow::layoutContent(const Lingmo::ui::RectF& area)
 {
     const Lingmo::ui::Theme& theme = Lingmo::ui::Theme::current();
-    const double top = area.y;
     const double side = std::min(kSidebarWidth, area.width);
     const double listW = std::min(kListWidth, std::max(0.0, area.width - side));
 
-    m_sidebarTitle->setGeometry({20, top, side - 40, kHeaderHeight});
-    m_sidebar->setGeometry({0, top + kHeaderHeight, side, std::max(0.0, area.height - kHeaderHeight)});
-    m_list->setGeometry({side, top, listW, area.height});
-    m_detail->setGeometry({side + listW, top, std::max(0.0, area.width - side - listW), area.height});
+    // The category title sits at the top of the sidebar, inside the header
+    // band; the list and preview begin below the translucent header.
+    m_sidebarTitle->setGeometry({20, 0, side - 40, kHeaderHeight});
+    m_sidebar->setGeometry({0, kHeaderHeight, side, std::max(0.0, area.height - kHeaderHeight)});
+    m_list->setGeometry({side, kHeaderHeight, listW, std::max(0.0, area.height - kHeaderHeight)});
+    m_detail->setGeometry({side + listW, kHeaderHeight, std::max(0.0, area.width - side - listW),
+                           std::max(0.0, area.height - kHeaderHeight)});
 
     // Lay out the preview detail column.
     const double detailW = std::max(0.0, area.width - side - listW);
