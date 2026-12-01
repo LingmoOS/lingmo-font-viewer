@@ -1,0 +1,5 @@
+lingmo-font-viewer (1.0.0) unstable; urgency=medium
+
+  * Initial release: preview and install fonts with a live glyph sampler.
+
+ -- Lingmo OS Team <team@lingmo.org>  Tue, 01 Dec 2026 23:40:00 +0800

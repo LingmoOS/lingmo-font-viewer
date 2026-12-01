@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Font Viewer
+Comment=Preview and install fonts
+Comment[zh_CN]=预览和安装字体
+Exec=lingmo-font-viewer %f
+Icon=font-viewer
+Type=Application
+Categories=Graphics;Viewer;
+MimeType=font/ttf;font/otf;font/collection;font/woff;font/woff2;
+StartupWMClass=org.lingmo.FontViewer
