@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <set>
 
 namespace font {
 
@@ -27,6 +28,13 @@ public:
     bool available() const { return m_available; }
     Lingmo::base::Signal<bool> availabilityChanged;
 
+    static constexpr int32_t RemoveAction = 3;
+    static constexpr int32_t InstallAction = 8;
+
+    // The state the shell reads when it opens the menu.
+    void setActionEnabled(int32_t id, bool enabled);
+    void setCheckedCategory(int32_t id);
+
 private:
     void registerMenu();
 
@@ -37,6 +45,8 @@ private:
     Lingmo::base::dbus::PendingCall m_registration;
     uint64_t m_generation = 0;
     bool m_available = false;
+    int32_t m_checkedCategory = 10;
+    std::set<int32_t> m_disabled;
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 

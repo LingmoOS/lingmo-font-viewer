@@ -73,7 +73,7 @@ public:
 
 private:
     FontFile() = default;
-    bool load(FT_Face face, const std::string& path);
+    bool readInfo();
 
     struct Impl;
     std::unique_ptr<Impl> m_impl;

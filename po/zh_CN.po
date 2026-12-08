@@ -1,0 +1,246 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: lingmo-font-viewer 1.1.1\n"
+"Report-Msgid-Bugs-To: https://github.com/LingmoOS/lingmo-font-viewer\n"
+"POT-Creation-Date: 2026-12-08 17:40+0800\n"
+"PO-Revision-Date: 2026-12-08 17:40+0800\n"
+"Last-Translator: Lingmo OS Team <team@lingmo.org>\n"
+"Language-Team: Lingmo OS Team <team@lingmo.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Name"
+msgstr "字体管理器"
+
+msgid "Comment"
+msgstr "浏览、预览和安装字体"
+
+msgid "Font Manager"
+msgstr "字体管理器"
+
+msgid "File"
+msgstr "文件"
+
+msgid "Browse, preview and install fonts."
+msgstr "浏览、预览和安装字体。"
+
+msgid "All Fonts"
+msgstr "所有字体"
+
+msgid "Computer"
+msgstr "电脑"
+
+msgid "User"
+msgstr "用户"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Chinese"
+msgstr "中文字体"
+
+msgid "Monospaced"
+msgstr "等宽字体"
+
+msgid "Variable"
+msgstr "动态字体"
+
+msgid "fonts"
+msgstr "种字体"
+
+msgid "Search fonts…"
+msgstr "搜索字体…"
+
+msgid "Select a font to preview it."
+msgstr "选择字体以预览。"
+
+msgid "Loading fonts…"
+msgstr "正在加载字体…"
+
+msgid "No fonts found."
+msgstr "没有找到字体。"
+
+msgid "No fonts match your search."
+msgstr "没有匹配的字体。"
+
+msgid "No favorite fonts."
+msgstr "暂无收藏的字体。"
+
+msgid "No Chinese fonts."
+msgstr "没有中文字体。"
+
+msgid "No monospaced fonts."
+msgstr "没有等宽字体。"
+
+msgid "No variable fonts."
+msgstr "没有动态字体。"
+
+msgid "No fonts installed for this user."
+msgstr "当前用户没有安装字体。"
+
+msgid "No fonts installed for all users."
+msgstr "系统没有安装字体。"
+
+msgid "Add Fonts"
+msgstr "添加字体"
+
+msgid "Add Fonts…"
+msgstr "添加字体…"
+
+msgid "Remove Font"
+msgstr "移除字体"
+
+msgid "Remove Font…"
+msgstr "移除字体…"
+
+msgid "Font files"
+msgstr "字体文件"
+
+msgid "Fonts installed."
+msgstr "字体已安装。"
+
+msgid "Font installed."
+msgstr "字体已安装。"
+
+msgid "The font is already installed."
+msgstr "该字体已安装。"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Installed"
+msgstr "已安装"
+
+msgid "View"
+msgstr "视图"
+
+msgid "Install Font…"
+msgstr "安装字体…"
+
+msgid "unknown error"
+msgstr "未知错误"
+
+msgid "Open a font file to install it."
+msgstr "打开字体文件后即可安装。"
+
+msgid "Font removed."
+msgstr "字体已移除。"
+
+msgid "Could not install the font: "
+msgstr "无法安装字体："
+
+msgid "Remove font?"
+msgstr "移除字体？"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "{family} is removed from your fonts. This cannot be undone."
+msgstr "将从用户字体中移除 {family}。此操作无法撤销。"
+
+msgid "Every style in the file for {family} is removed from your fonts. This cannot be undone."
+msgstr "将从用户字体中移除 {family} 所在文件中的所有样式。此操作无法撤销。"
+
+msgid "Could not remove the font."
+msgstr "无法移除字体。"
+
+msgid "Only fonts installed for the user can be removed."
+msgstr "只能移除安装给当前用户的字体。"
+
+msgid "Could not open the font file."
+msgstr "无法打开字体文件。"
+
+msgid "The file is not a font."
+msgstr "该文件不是字体。"
+
+msgid "The file cannot be read."
+msgstr "无法读取文件。"
+
+msgid "The fonts folder cannot be created."
+msgstr "无法创建字体文件夹。"
+
+msgid "The fonts folder cannot be written."
+msgstr "无法写入字体文件夹。"
+
+msgid "The font could not be copied."
+msgstr "无法复制字体。"
+
+msgid "The font could not be removed."
+msgstr "无法移除字体。"
+
+msgid "Add to Favorites"
+msgstr "添加到收藏"
+
+msgid "Remove from Favorites"
+msgstr "从收藏中移除"
+
+msgid "Expand All"
+msgstr "全部展开"
+
+msgid "Collapse All"
+msgstr "全部折叠"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "About Font Manager"
+msgstr "关于字体管理器"
+
+msgid "Quit"
+msgstr "退出"
+
+msgid "Regular"
+msgstr "常规体"
+
+msgid "Book"
+msgstr "书体"
+
+msgid "Medium"
+msgstr "中黑体"
+
+msgid "Semibold"
+msgstr "半粗体"
+
+msgid "Bold"
+msgstr "粗体"
+
+msgid "Light"
+msgstr "细体"
+
+msgid "Thin"
+msgstr "特细体"
+
+msgid "ExtraLight"
+msgstr "超细体"
+
+msgid "Black"
+msgstr "黑体"
+
+msgid "Heavy"
+msgstr "特重体"
+
+msgid "ExtraBold"
+msgstr "特粗体"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Oblique"
+msgstr "倾斜体"
+
+msgid "Bold Italic"
+msgstr "粗斜体"
+
+msgid "Medium Italic"
+msgstr "中黑斜体"
+
+msgid "Light Italic"
+msgstr "细斜体"

@@ -73,23 +73,24 @@ std::string decodeName(FT_Face face, int nameId)
 
 struct FontFile::Impl
 {
+    ~Impl()
+    {
+        if (face)
+            FT_Done_Face(face);
+        if (library)
+            FT_Done_FreeType(library);
+    }
+
     FT_Library library = nullptr;
     FT_Face face = nullptr;
-    // The file's bytes stay alive while the face is open, for fonts FreeType
-    // reads through the memory interface.
-    std::vector<uint8_t> data;
 };
 
-bool FontFile::load(FT_Face face, const std::string& path)
+bool FontFile::readInfo()
 {
-    m_impl = std::make_unique<Impl>();
-    if (FT_Init_FreeType(&m_impl->library) != 0)
+    if (!m_impl || !m_impl->face)
         return false;
-    if (FT_New_Face(m_impl->library, path.c_str(), 0, &m_impl->face) != 0) {
-        m_impl.reset();
-        return false;
-    }
-    face = m_impl->face;
+    FT_Face face = m_impl->face;
+    m_info = FaceInfo{};
 
     m_info.family = decodeName(face, TT_NAME_ID_TYPOGRAPHIC_FAMILY);
     if (m_info.family.empty())
@@ -116,31 +117,29 @@ bool FontFile::load(FT_Face face, const std::string& path)
     m_info.faceIndex = face->face_index;
     m_info.scalable = FT_IS_SCALABLE(face);
     m_info.fixedPitch = FT_IS_FIXED_WIDTH(face);
-    return true;
+    return !m_info.family.empty();
 }
 
 std::optional<FontFile> FontFile::open(const std::string& path, long faceIndex, std::string* error)
 {
     FontFile file;
-    FT_Face face = nullptr;
-    if (!file.load(face, path)) {
+    file.m_impl = std::make_unique<Impl>();
+    if (FT_Init_FreeType(&file.m_impl->library) != 0) {
+        if (error)
+            *error = "the font library could not start";
+        return std::nullopt;
+    }
+    // One call selects the requested face of a collection; the face keeps the
+    // index, so the metadata describes the face the manager listed.
+    if (FT_New_Face(file.m_impl->library, path.c_str(), faceIndex, &file.m_impl->face) != 0) {
         if (error)
             *error = "not a font";
         return std::nullopt;
     }
-    // The first face is already loaded; select another in a collection.
-    if (faceIndex != 0 && file.m_impl->face) {
-        if (FT_New_Face(file.m_impl->library, path.c_str(), faceIndex, &face) != 0) {
-            if (error)
-                *error = "no such face";
-            return std::nullopt;
-        }
-        FT_Done_Face(file.m_impl->face);
-        file.m_impl->face = face;
-        // Re-read the metadata for the selected face.
-        file.m_info = FaceInfo{};
-        if (!file.load(face, path))
-            return std::nullopt;
+    if (!file.readInfo()) {
+        if (error)
+            *error = "no font family in the file";
+        return std::nullopt;
     }
     return file;
 }
@@ -148,15 +147,7 @@ std::optional<FontFile> FontFile::open(const std::string& path, long faceIndex, 
 FontFile::FontFile(FontFile&&) noexcept = default;
 FontFile& FontFile::operator=(FontFile&&) noexcept = default;
 
-FontFile::~FontFile()
-{
-    if (m_impl) {
-        if (m_impl->face)
-            FT_Done_Face(m_impl->face);
-        if (m_impl->library)
-            FT_Done_FreeType(m_impl->library);
-    }
-}
+FontFile::~FontFile() = default;
 
 std::optional<Raster> FontFile::rasterize(const std::string& text, int pixelSize) const
 {

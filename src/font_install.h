@@ -14,17 +14,20 @@ namespace font {
 
 enum class InstallResult {
     Installed,
-    AlreadyInstalled, // a same-named file is already there
+    AlreadyInstalled, // a byte-identical file is already there
     Failed,
 };
 
-// Installs the font at `path` for the current user. Copies into
-// ~/.local/share/fonts (created if absent) and refreshes fontconfig. Returns
-// the outcome and, on failure, a message.
+// Installs the font at `path` for the current user. The file is checked to be
+// a readable font, copied atomically into ~/.local/share/fonts (created if
+// absent) and fontconfig is refreshed. A different font with an existing file
+// name is installed beside it under a free name. Returns the outcome and, on
+// failure, a message.
 InstallResult installForUser(const std::string& path, std::string* error = nullptr);
 
-// Whether a font with this family is already installed (system or user).
-bool familyInstalled(const std::string& family);
+// Removes a font installed for the current user. Refuses paths outside the
+// user font directory, so a system font can never be deleted by mistake.
+bool removeUserFont(const std::string& path, std::string* error = nullptr);
 
 // The user font directory, as the copy destination: ~/.local/share/fonts.
 std::string userFontDirectory();

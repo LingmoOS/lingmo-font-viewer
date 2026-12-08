@@ -8,6 +8,7 @@
 #include "fontwindow.h"
 
 #include "base/event_loop.h"
+#include "base/i18n.h"
 #include "ui/application.h"
 #include "ui/test_input.h"
 #include "ui/theme.h"
@@ -25,6 +26,7 @@ int main(int argc, char** argv)
     std::filesystem::create_directories(outDir);
 
     Lingmo::ui::Application app(argc, argv, Lingmo::ui::Application::Platform::Headless);
+    Lingmo::I18n::setDomain("lingmo-font-viewer");
     Lingmo::ui::Theme::setCurrent(Lingmo::ui::Theme::light());
 
     font::FontWindow window(fontPath);

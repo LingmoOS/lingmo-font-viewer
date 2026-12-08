@@ -11,6 +11,6 @@ Vcs-Browser: https://github.com/LingmoOS/lingmo-font-viewer
 
 Package: lingmo-font-viewer
 Architecture: any
-Depends: lingmo-sdk (>= 5.3.0), ${misc:Depends}, ${shlibs:Depends}
-Description: Lingmo OS native font viewer
- Preview and install fonts for the current user, with a live glyph sampler.
+Depends: lingmo-sdk (>= 5.3.0), desktop-file-utils, ${misc:Depends}, ${shlibs:Depends}
+Description: Lingmo OS native font manager
+ Browse, preview and install fonts for the current user, with a live preview.
